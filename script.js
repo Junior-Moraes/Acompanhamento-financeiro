@@ -53,3 +53,66 @@ formDeposito.addEventListener("submit", function(event) {
 
     formDeposito.reset();
 });
+const formDespesa = document.getElementById("form-despesa");
+
+formDespesa.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const descricao = document.getElementById("descricao-despesa").value;
+    const valor = Number(document.getElementById("valor-despesa").value);
+    const data = document.getElementById("data-despesa").value;
+
+    saldoDisponivel -= valor;
+
+    // Atualizar saldo disponível
+    document.getElementById("saldo-disponivel").textContent =
+        saldoDisponivel.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+
+    // Atualizar saldo total
+    document.getElementById("saldo-total").textContent =
+        (saldoDisponivel + dinheiroGuardado).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+
+    // Atualizar gastos do mês
+    const gastosMes = document.getElementById("gastos-mes");
+    const totalGastos = Number(gastosMes.dataset.total || 0) + valor;
+
+    gastosMes.dataset.total = totalGastos;
+
+    gastosMes.textContent = totalGastos.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+
+    // Adicionar despesa à tabela
+    const listaMovimentacoes = document.getElementById("lista-movimentacoes");
+
+    const linha = document.createElement("tr");
+
+    linha.innerHTML = `
+        <td>${data}</td>
+        <td>${descricao}</td>
+        <td>Despesa</td>
+        <td class="negativo">
+            - ${valor.toLocaleString("pt-BR", {
+                style: "currency",
+                currency: "BRL"
+            })}
+        </td>
+    `;
+
+    if (listaMovimentacoes.querySelector("td[colspan]")) {
+        listaMovimentacoes.innerHTML = "";
+    }
+
+    listaMovimentacoes.appendChild(linha);
+
+    console.log("Despesa cadastrada:", descricao, valor, data);
+
+    formDespesa.reset();
+});
