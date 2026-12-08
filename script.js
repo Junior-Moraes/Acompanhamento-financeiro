@@ -1,8 +1,105 @@
-let saldoDisponivel = 0;
-let dinheiroGuardado = 0;
 
+// DADOS DO SISTEMA
+let dados = JSON.parse(localStorage.getItem("controleFinanceiro")) || {
+    saldoDisponivel: 0,
+    dinheiroGuardado: 0,
+    movimentacoes: []
+};
+
+// ELEMENTOS DOS FORMULÁRIOS
 const formDeposito = document.getElementById("form-deposito");
+const formDespesa = document.getElementById("form-despesa");
+const formTransferencia = document.getElementById("form-transferencia");
 
+// FORMATAÇÃO DE VALORES
+function formatarMoeda(valor) {
+    return valor.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+}
+
+// SALVAR DADOS
+function salvarDados() {
+    localStorage.setItem("controleFinanceiro", JSON.stringify(dados));
+}
+
+// ATUALIZAR DASHBOARD
+function atualizarDashboard() {
+    const saldoTotal = dados.saldoDisponivel + dados.dinheiroGuardado;
+
+    document.getElementById("saldo-total").textContent =
+        formatarMoeda(saldoTotal);
+
+    document.getElementById("saldo-disponivel").textContent =
+        formatarMoeda(dados.saldoDisponivel);
+
+    document.getElementById("dinheiro-guardado").textContent =
+        formatarMoeda(dados.dinheiroGuardado);
+
+    const mesAtual = new Date().toISOString().slice(0, 7);
+
+    const gastosMes = dados.movimentacoes
+        .filter(m => m.tipo === "Despesa" && m.data.slice(0, 7) === mesAtual)
+        .reduce((total, m) => total + m.valor, 0);
+
+    document.getElementById("gastos-mes").textContent =
+        formatarMoeda(gastosMes);
+}
+
+// ATUALIZAR HISTÓRICO
+function atualizarHistorico() {
+    const lista = document.getElementById("lista-movimentacoes");
+
+    lista.innerHTML = "";
+
+    if (dados.movimentacoes.length === 0) {
+        lista.innerHTML = '<tr><td colspan="4">Nenhuma movimentação cadastrada.</td></tr>';
+        return;
+    }
+
+    dados.movimentacoes.forEach(movimento => {
+        const linha = document.createElement("tr");
+
+        const data = movimento.data.split("-").reverse().join("/");
+
+        const celulas = [
+            data,
+            movimento.descricao,
+            movimento.tipo
+        ];
+
+        celulas.forEach(conteudo => {
+            const celula = document.createElement("td");
+            celula.textContent = conteudo;
+            linha.appendChild(celula);
+        });
+
+        const valor = document.createElement("td");
+
+        valor.textContent =
+            (movimento.tipo === "Despesa" ? "- " : "") +
+            formatarMoeda(movimento.valor);
+
+        if (movimento.tipo === "Depósito") {
+            valor.classList.add("positivo");
+        } else if (movimento.tipo === "Despesa") {
+            valor.classList.add("negativo");
+        }
+
+        linha.appendChild(valor);
+        lista.appendChild(linha);
+    });
+}
+
+// ATUALIZAR SISTEMA
+function atualizarSistema() {
+    atualizarDashboard();
+    atualizarHistorico();
+    salvarDados();
+}
+
+// CADASTRAR DEPÓSITO
 formDeposito.addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -10,51 +107,22 @@ formDeposito.addEventListener("submit", function(event) {
     const valor = Number(document.getElementById("valor-deposito").value);
     const data = document.getElementById("data-deposito").value;
 
-    saldoDisponivel += valor;
+    if (valor <= 0 || !Number.isFinite(valor)) return;
 
-    // Atualizar saldo disponível
-    document.getElementById("saldo-disponivel").textContent =
-        saldoDisponivel.toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        });
+    dados.saldoDisponivel += valor;
 
-    // Atualizar saldo total
-    document.getElementById("saldo-total").textContent =
-        (saldoDisponivel + dinheiroGuardado).toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        });
+    dados.movimentacoes.push({
+        descricao: descricao,
+        valor: valor,
+        data: data,
+        tipo: "Depósito"
+    });
 
-    // Adicionar depósito à tabela
-    const listaMovimentacoes = document.getElementById("lista-movimentacoes");
-
-    const linha = document.createElement("tr");
-
-    linha.innerHTML = `
-        <td>${data}</td>
-        <td>${descricao}</td>
-        <td>Depósito</td>
-        <td class="positivo">
-            ${valor.toLocaleString("pt-BR", {
-                style: "currency",
-                currency: "BRL"
-            })}
-        </td>
-    `;
-
-    if (listaMovimentacoes.querySelector("td[colspan]")) {
-        listaMovimentacoes.innerHTML = "";
-    }
-
-    listaMovimentacoes.appendChild(linha);
-
-    console.log("Depósito cadastrado:", descricao, valor, data);
-
+    atualizarSistema();
     formDeposito.reset();
 });
-const formDespesa = document.getElementById("form-despesa");
 
+// CADASTRAR DESPESA
 formDespesa.addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -62,134 +130,62 @@ formDespesa.addEventListener("submit", function(event) {
     const valor = Number(document.getElementById("valor-despesa").value);
     const data = document.getElementById("data-despesa").value;
 
-    saldoDisponivel -= valor;
+    if (valor <= 0 || !Number.isFinite(valor)) return;
 
-    // Atualizar saldo disponível
-    document.getElementById("saldo-disponivel").textContent =
-        saldoDisponivel.toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        });
+    dados.saldoDisponivel -= valor;
 
-    // Atualizar saldo total
-    document.getElementById("saldo-total").textContent =
-        (saldoDisponivel + dinheiroGuardado).toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        });
-
-    // Atualizar gastos do mês
-    const gastosMes = document.getElementById("gastos-mes");
-    const totalGastos = Number(gastosMes.dataset.total || 0) + valor;
-
-    gastosMes.dataset.total = totalGastos;
-
-    gastosMes.textContent = totalGastos.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
+    dados.movimentacoes.push({
+        descricao: descricao,
+        valor: valor,
+        data: data,
+        tipo: "Despesa"
     });
 
-    // Adicionar despesa à tabela
-    const listaMovimentacoes = document.getElementById("lista-movimentacoes");
-
-    const linha = document.createElement("tr");
-
-    linha.innerHTML = `
-        <td>${data}</td>
-        <td>${descricao}</td>
-        <td>Despesa</td>
-        <td class="negativo">
-            - ${valor.toLocaleString("pt-BR", {
-                style: "currency",
-                currency: "BRL"
-            })}
-        </td>
-    `;
-
-    if (listaMovimentacoes.querySelector("td[colspan]")) {
-        listaMovimentacoes.innerHTML = "";
-    }
-
-    listaMovimentacoes.appendChild(linha);
-
-    console.log("Despesa cadastrada:", descricao, valor, data);
-
+    atualizarSistema();
     formDespesa.reset();
 });
-const formTransferencia = document.getElementById("form-transferencia");
 
+// DINHEIRO GUARDADO
 formTransferencia.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const tipo = document.getElementById("tipo-transferencia").value;
     const valor = Number(document.getElementById("valor-transferencia").value);
 
+    if (valor <= 0 || !Number.isFinite(valor)) return;
+
     if (tipo === "deposito") {
-        if (valor > saldoDisponivel) {
+        if (valor > dados.saldoDisponivel) {
             alert("Saldo disponível insuficiente!");
             return;
         }
 
-        saldoDisponivel -= valor;
-        dinheiroGuardado += valor;
+        dados.saldoDisponivel -= valor;
+        dados.dinheiroGuardado += valor;
 
     } else if (tipo === "resgate") {
-        if (valor > dinheiroGuardado) {
+        if (valor > dados.dinheiroGuardado) {
             alert("Dinheiro guardado insuficiente!");
             return;
         }
 
-        dinheiroGuardado -= valor;
-        saldoDisponivel += valor;
+        dados.dinheiroGuardado -= valor;
+        dados.saldoDisponivel += valor;
     }
 
-    // Atualizar saldo disponível
-    document.getElementById("saldo-disponivel").textContent =
-        saldoDisponivel.toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        });
+    dados.movimentacoes.push({
+        descricao: tipo === "deposito"
+            ? "Dinheiro guardado"
+            : "Retirada da reserva",
+        valor: valor,
+        data: new Date().toLocaleDateString("en-CA"),
+        tipo: "Transferência"
+    });
 
-    // Atualizar dinheiro guardado
-    document.getElementById("dinheiro-guardado").textContent =
-        dinheiroGuardado.toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        });
-
-    // Atualizar saldo total
-    document.getElementById("saldo-total").textContent =
-        (saldoDisponivel + dinheiroGuardado).toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        });
-
-    // Registrar movimentação
-    const listaMovimentacoes = document.getElementById("lista-movimentacoes");
-
-    const linha = document.createElement("tr");
-
-    const descricao = tipo === "deposito"
-        ? "Dinheiro guardado"
-        : "Retirada da reserva";
-
-    linha.innerHTML = `
-        <td>${new Date().toLocaleDateString("pt-BR")}</td>
-        <td>${descricao}</td>
-        <td>Transferência</td>
-        <td>
-            ${valor.toLocaleString("pt-BR", {
-                style: "currency",
-                currency: "BRL"
-            })}
-        </td>
-    `;
-
-    if (listaMovimentacoes.querySelector("td[colspan]")) {
-        listaMovimentacoes.innerHTML = "";
-    }
-
-    listaMovimentacoes.appendChild(linha);
-
+    atualizarSistema();
     formTransferencia.reset();
 });
+
+// CARREGAR DADOS AO ABRIR A PÁGINA
+atualizarDashboard();
+atualizarHistorico();
