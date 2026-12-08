@@ -1,11 +1,13 @@
 
 
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema pessoal de acompanhamento e organização financeira.">
     <title>Acompanhamento Financeiro</title>
 </head>
 
@@ -13,13 +15,12 @@
 
     <!-- MENU LATERAL -->
     <aside>
-
         <header>
             <h1>Acompanhamento Financeiro</h1>
             <p>Controle financeiro pessoal</p>
         </header>
 
-        <nav>
+        <nav aria-label="Navegação principal">
             <ul>
                 <li><a href="#dashboard">Dashboard</a></li>
                 <li><a href="#movimentacoes">Movimentações</a></li>
@@ -30,7 +31,6 @@
                 <li><a href="#configuracoes">Configurações</a></li>
             </ul>
         </nav>
-
     </aside>
 
 
@@ -38,14 +38,21 @@
     <main>
 
         <!-- DASHBOARD -->
-        <section id="dashboard">
+        <section id="dashboard" aria-labelledby="titulo-dashboard">
 
             <header>
-                <h2>Dashboard</h2>
+                <h2 id="titulo-dashboard">Dashboard</h2>
                 <p>Visão geral da sua vida financeira.</p>
             </header>
 
             <div>
+
+                <article>
+                    <h3>Patrimônio acompanhado</h3>
+                    <p>R$ 0,00</p>
+                    <small>Dinheiro disponível + reservado</small>
+                </article>
+
                 <article>
                     <h3>Saldo disponível</h3>
                     <p>R$ 0,00</p>
@@ -65,37 +72,45 @@
                     <h3>Total reservado</h3>
                     <p>R$ 0,00</p>
                 </article>
+
             </div>
 
             <section>
                 <h3>Resumo financeiro</h3>
-                <p>Gráfico de receitas e despesas será inserido aqui.</p>
+                <p>Gráfico de receitas e despesas.</p>
             </section>
 
             <section>
-                <h3>Últimas movimentações</h3>
-                <p>Suas movimentações recentes aparecerão aqui.</p>
+                <h3>Movimentações recentes</h3>
+                <p>Suas últimas movimentações aparecerão aqui.</p>
             </section>
 
         </section>
 
 
         <!-- MOVIMENTAÇÕES -->
-        <section id="movimentacoes">
+        <section id="movimentacoes" aria-labelledby="titulo-movimentacoes">
 
             <header>
-                <h2>Movimentações</h2>
+                <h2 id="titulo-movimentacoes">Movimentações</h2>
                 <p>Histórico completo das suas operações financeiras.</p>
             </header>
 
             <div>
-                <label for="filtro-movimentacao">Filtrar movimentações:</label>
+                <label for="filtro-movimentacao">Filtrar por tipo:</label>
+
                 <select id="filtro-movimentacao">
                     <option value="todas">Todas</option>
                     <option value="receita">Receitas</option>
                     <option value="despesa">Despesas</option>
                     <option value="transferencia">Transferências</option>
                 </select>
+            </div>
+
+            <div>
+                <label for="busca-movimentacao">Pesquisar:</label>
+                <input type="search" id="busca-movimentacao"
+                    placeholder="Pesquisar movimentação">
             </div>
 
             <table>
@@ -120,10 +135,10 @@
 
 
         <!-- RECEITAS -->
-        <section id="receitas">
+        <section id="receitas" aria-labelledby="titulo-receitas">
 
             <header>
-                <h2>Receitas</h2>
+                <h2 id="titulo-receitas">Receitas</h2>
                 <p>Gerencie todo o dinheiro que entra.</p>
             </header>
 
@@ -131,22 +146,28 @@
 
                 <div>
                     <label for="descricao-receita">Descrição:</label>
-                    <input type="text" id="descricao-receita" name="descricao" placeholder="Ex: Salário">
+                    <input type="text" id="descricao-receita"
+                        name="descricao" placeholder="Ex: Salário" required>
                 </div>
 
                 <div>
                     <label for="valor-receita">Valor:</label>
-                    <input type="number" id="valor-receita" name="valor" min="0.01" step="0.01">
+                    <input type="number" id="valor-receita"
+                        name="valor" min="0.01" step="0.01"
+                        placeholder="0,00" required>
                 </div>
 
                 <div>
                     <label for="data-receita">Data:</label>
-                    <input type="date" id="data-receita" name="data">
+                    <input type="date" id="data-receita"
+                        name="data" required>
                 </div>
 
                 <div>
                     <label for="categoria-receita">Categoria:</label>
-                    <select id="categoria-receita" name="categoria">
+
+                    <select id="categoria-receita" name="categoria" required>
+                        <option value="">Selecione uma categoria</option>
                         <option value="salario">Salário</option>
                         <option value="pagamentos">Pagamentos</option>
                         <option value="presentes">Presentes</option>
@@ -162,10 +183,10 @@
 
 
         <!-- DESPESAS -->
-        <section id="despesas">
+        <section id="despesas" aria-labelledby="titulo-despesas">
 
             <header>
-                <h2>Despesas</h2>
+                <h2 id="titulo-despesas">Despesas</h2>
                 <p>Controle seus gastos e despesas.</p>
             </header>
 
@@ -173,22 +194,28 @@
 
                 <div>
                     <label for="descricao-despesa">Descrição:</label>
-                    <input type="text" id="descricao-despesa" name="descricao" placeholder="Ex: Alimentação">
+                    <input type="text" id="descricao-despesa"
+                        name="descricao" placeholder="Ex: Alimentação" required>
                 </div>
 
                 <div>
                     <label for="valor-despesa">Valor:</label>
-                    <input type="number" id="valor-despesa" name="valor" min="0.01" step="0.01">
+                    <input type="number" id="valor-despesa"
+                        name="valor" min="0.01" step="0.01"
+                        placeholder="0,00" required>
                 </div>
 
                 <div>
                     <label for="data-despesa">Data:</label>
-                    <input type="date" id="data-despesa" name="data">
+                    <input type="date" id="data-despesa"
+                        name="data" required>
                 </div>
 
                 <div>
                     <label for="categoria-despesa">Categoria:</label>
-                    <select id="categoria-despesa" name="categoria">
+
+                    <select id="categoria-despesa" name="categoria" required>
+                        <option value="">Selecione uma categoria</option>
                         <option value="alimentacao">Alimentação</option>
                         <option value="transporte">Transporte</option>
                         <option value="compras">Compras</option>
@@ -205,10 +232,10 @@
 
 
         <!-- RESERVAS -->
-        <section id="reservas">
+        <section id="reservas" aria-labelledby="titulo-reservas">
 
             <header>
-                <h2>Reservas financeiras</h2>
+                <h2 id="titulo-reservas">Reservas financeiras</h2>
                 <p>Acompanhe seu dinheiro guardado e seus objetivos.</p>
             </header>
 
@@ -217,26 +244,61 @@
                 <p>Valor guardado: R$ 0,00</p>
             </article>
 
-            <article>
-                <h3>Objetivos financeiros</h3>
+            <section>
+                <h3>Meus objetivos</h3>
                 <p>Nenhum objetivo cadastrado.</p>
-            </article>
+            </section>
 
-            <form id="form-reserva">
+            <form id="form-objetivo">
 
                 <h3>Criar objetivo financeiro</h3>
 
                 <div>
                     <label for="nome-objetivo">Nome do objetivo:</label>
-                    <input type="text" id="nome-objetivo" name="nome">
+                    <input type="text" id="nome-objetivo"
+                        name="nome" placeholder="Ex: Reserva pessoal" required>
                 </div>
 
                 <div>
                     <label for="valor-objetivo">Valor desejado:</label>
-                    <input type="number" id="valor-objetivo" name="valor" min="0.01" step="0.01">
+                    <input type="number" id="valor-objetivo"
+                        name="valor" min="0.01" step="0.01" required>
                 </div>
 
                 <button type="submit">Criar objetivo</button>
+
+            </form>
+
+            <form id="form-transferencia">
+
+                <h3>Movimentar dinheiro para reservas</h3>
+
+                <div>
+                    <label for="reserva-destino">Destino:</label>
+                    <select id="reserva-destino" name="destino" required>
+                        <option value="">Selecione uma reserva</option>
+                        <option value="emergencia">Reserva de emergência</option>
+                        <option value="objetivo">Objetivo financeiro</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="valor-transferencia">Valor:</label>
+                    <input type="number" id="valor-transferencia"
+                        name="valor" min="0.01" step="0.01" required>
+                </div>
+
+                <div>
+                    <label for="tipo-transferencia">Operação:</label>
+                    <select id="tipo-transferencia"
+                        name="operacao" required>
+                        <option value="">Selecione</option>
+                        <option value="deposito">Adicionar à reserva</option>
+                        <option value="resgate">Retirar da reserva</option>
+                    </select>
+                </div>
+
+                <button type="submit">Registrar movimentação</button>
 
             </form>
 
@@ -244,10 +306,10 @@
 
 
         <!-- RELATÓRIOS -->
-        <section id="relatorios">
+        <section id="relatorios" aria-labelledby="titulo-relatorios">
 
             <header>
-                <h2>Relatórios financeiros</h2>
+                <h2 id="titulo-relatorios">Relatórios financeiros</h2>
                 <p>Acompanhe sua evolução financeira mensal.</p>
             </header>
 
@@ -273,17 +335,17 @@
 
             <section>
                 <h3>Gráficos financeiros</h3>
-                <p>Os gráficos de desempenho serão inseridos aqui.</p>
+                <p>Visualização da evolução financeira.</p>
             </section>
 
         </section>
 
 
         <!-- CONFIGURAÇÕES -->
-        <section id="configuracoes">
+        <section id="configuracoes" aria-labelledby="titulo-configuracoes">
 
             <header>
-                <h2>Configurações</h2>
+                <h2 id="titulo-configuracoes">Configurações</h2>
                 <p>Gerencie as preferências do sistema.</p>
             </header>
 
@@ -294,16 +356,16 @@
             </article>
 
             <article>
-                <h3>Preferências</h3>
+                <h3>Preferências pessoais</h3>
 
                 <label for="nome-usuario">Nome de exibição:</label>
-                <input type="text" id="nome-usuario" name="usuario">
-
+                <input type="text" id="nome-usuario"
+                    name="usuario" placeholder="Seu nome">
             </article>
 
             <article>
-                <h3>Dados financeiros</h3>
-                <p>Área destinada ao backup e gerenciamento dos seus dados.</p>
+                <h3>Gerenciamento de dados</h3>
+                <p>Área destinada ao backup e gerenciamento dos dados financeiros.</p>
             </article>
 
         </section>
