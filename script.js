@@ -37,7 +37,8 @@ function atualizarDashboard() {
     document.getElementById("dinheiro-guardado").textContent =
         formatarMoeda(dados.dinheiroGuardado);
 
-    const mesAtual = new Date().toISOString().slice(0, 7);
+  const hoje = new Date();
+const mesAtual = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}`;
 
     const gastosMes = dados.movimentacoes
         .filter(m => m.tipo === "Despesa" && m.data.slice(0, 7) === mesAtual)
@@ -58,7 +59,10 @@ function atualizarHistorico() {
         return;
     }
 
-    dados.movimentacoes.forEach(movimento => {
+    [...dados.movimentacoes]
+    .reverse()
+    .forEach(movimento => {
+        
         const linha = document.createElement("tr");
 
         const data = movimento.data.split("-").reverse().join("/");
@@ -81,11 +85,13 @@ function atualizarHistorico() {
             (movimento.tipo === "Despesa" ? "- " : "") +
             formatarMoeda(movimento.valor);
 
-        if (movimento.tipo === "Depósito") {
-            valor.classList.add("positivo");
-        } else if (movimento.tipo === "Despesa") {
-            valor.classList.add("negativo");
-        }
+            if (movimento.tipo === "Depósito") {
+    valor.classList.add("positivo");
+} else if (movimento.tipo === "Despesa") {
+    valor.classList.add("negativo");
+} else {
+    valor.style.color = "#aaaaaa";
+}
 
         linha.appendChild(valor);
         lista.appendChild(linha);
@@ -178,7 +184,7 @@ formTransferencia.addEventListener("submit", function(event) {
             ? "Dinheiro guardado"
             : "Retirada da reserva",
         valor: valor,
-        data: new Date().toLocaleDateString("en-CA"),
+       data: new Date().toLocaleDateString("sv-SE"),
         tipo: "Transferência"
     });
 
