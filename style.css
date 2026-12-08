@@ -189,3 +189,16 @@ p, td, th, nav a {
 .negativo {
     color: #ff4d4d;
 }
+/* ÍCONES DOS CARDS */
+.icone-card {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.icone-card svg {
+    width: 29px;
+    height: 29px;
+    stroke-width: 1.8;
+}
