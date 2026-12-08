@@ -195,3 +195,24 @@ formTransferencia.addEventListener("submit", function(event) {
 // CARREGAR DADOS AO ABRIR A PÁGINA
 atualizarDashboard();
 atualizarHistorico();
+// RESTAURAR DADOS
+const btnRestaurar = document.getElementById("btn-restaurar");
+
+btnRestaurar.addEventListener("click", function() {
+
+    const confirmacao = confirm(
+        "Tem certeza que deseja restaurar os dados? Todos os saldos e movimentações serão apagados."
+    );
+
+    if (!confirmacao) return;
+
+    dados = {
+        saldoDisponivel: 0,
+        dinheiroGuardado: 0,
+        movimentacoes: []
+    };
+
+    atualizarSistema();
+
+    alert("Dados restaurados com sucesso!");
+});
