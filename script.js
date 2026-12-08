@@ -116,3 +116,80 @@ formDespesa.addEventListener("submit", function(event) {
 
     formDespesa.reset();
 });
+const formTransferencia = document.getElementById("form-transferencia");
+
+formTransferencia.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const tipo = document.getElementById("tipo-transferencia").value;
+    const valor = Number(document.getElementById("valor-transferencia").value);
+
+    if (tipo === "deposito") {
+        if (valor > saldoDisponivel) {
+            alert("Saldo disponível insuficiente!");
+            return;
+        }
+
+        saldoDisponivel -= valor;
+        dinheiroGuardado += valor;
+
+    } else if (tipo === "resgate") {
+        if (valor > dinheiroGuardado) {
+            alert("Dinheiro guardado insuficiente!");
+            return;
+        }
+
+        dinheiroGuardado -= valor;
+        saldoDisponivel += valor;
+    }
+
+    // Atualizar saldo disponível
+    document.getElementById("saldo-disponivel").textContent =
+        saldoDisponivel.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+
+    // Atualizar dinheiro guardado
+    document.getElementById("dinheiro-guardado").textContent =
+        dinheiroGuardado.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+
+    // Atualizar saldo total
+    document.getElementById("saldo-total").textContent =
+        (saldoDisponivel + dinheiroGuardado).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+
+    // Registrar movimentação
+    const listaMovimentacoes = document.getElementById("lista-movimentacoes");
+
+    const linha = document.createElement("tr");
+
+    const descricao = tipo === "deposito"
+        ? "Dinheiro guardado"
+        : "Retirada da reserva";
+
+    linha.innerHTML = `
+        <td>${new Date().toLocaleDateString("pt-BR")}</td>
+        <td>${descricao}</td>
+        <td>Transferência</td>
+        <td>
+            ${valor.toLocaleString("pt-BR", {
+                style: "currency",
+                currency: "BRL"
+            })}
+        </td>
+    `;
+
+    if (listaMovimentacoes.querySelector("td[colspan]")) {
+        listaMovimentacoes.innerHTML = "";
+    }
+
+    listaMovimentacoes.appendChild(linha);
+
+    formTransferencia.reset();
+});
