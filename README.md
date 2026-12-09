@@ -20,7 +20,7 @@ Aplicação web desenvolvida para facilitar o controle financeiro pessoal, permi
 
 ## 🎨 Interface
 
-![Prévia do Acompanhamento Financeiro](./imagens/preview.png)
+![Prévia do Acompanhamento Financeiro](imagens/preview.png)
 
 O projeto utiliza uma interface moderna e minimalista, com tema escuro e detalhes em verde neon.
 
