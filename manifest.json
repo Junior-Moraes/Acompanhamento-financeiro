@@ -1,0 +1,18 @@
+
+{
+  "name": "Acompanhamento Financeiro",
+  "short_name": "Finanças",
+  "description": "Controle financeiro pessoal",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "icons": [
+    {
+      "src": "./imagens/icone.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
