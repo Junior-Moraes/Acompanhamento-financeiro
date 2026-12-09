@@ -26,9 +26,8 @@ O projeto utiliza uma interface moderna e minimalista, com tema escuro e detalhe
 
 ## 🌐 Acesse o projeto
 
-[**Acessar Acompanhamento Financeiro**](COLOQUE_AQUI_O_LINK_DO_SEU_GITHUB_PAGES)
+[**Acessar Acompanhamento Financeiro**](COLOQUE_SEU_LINK_AQUI)
 
 ## 👨‍💻 Desenvolvedor
 
 Desenvolvido por **Junior Moraes**.
-
